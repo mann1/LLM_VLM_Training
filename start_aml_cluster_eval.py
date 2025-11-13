@@ -74,10 +74,10 @@ class aml_cluster():
 
 if __name__ == "__main__":
 
-    subscription_id = '4ad9bb3c-c868-41c2-8c11-e202f5d87b59'
-    resource_group = 'shalex-t170-20250924'
-    workspace = 'shalex-dev-cvx'
-    compute_target = "H100-2X"
+    subscription_id = ''
+    resource_group = ''
+    workspace = ''
+    compute_target = ""
     env_variables = {
         "DISABLE_MLFLOW_INTEGRATION": True,
         "DISABLE_VERSION_CHECK": True,
@@ -96,7 +96,7 @@ if __name__ == "__main__":
     my_cluster = aml_cluster(workspace, resource_group, subscription_id, compute_target, input_data_path, input_model_path, output_model_path, env_variables, number_of_nodes)
     job_url = my_cluster.start_aml_cluster(experiment_name="qwen3vl-30B-2-1-eval", 
                                  display_name="qwen3vl_30B_sft_2_1_improved_loss_ep5_bz128_lr2_5e-5-instruct_hpump",
-                                 code_dir="../LLaMA-Factory",
+                                 code_dir="../LLM_VLM_Training",
                                  command_str=cmd, 
                                  environment_docker_name="LLM_EVAL:30",
                                  shared_memory_size="128g")
